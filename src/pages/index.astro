@@ -2,248 +2,752 @@
 import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const shots = [
+  {
+    src: `${base}/screenshot-home.jpg`,
+    title: 'Home',
+    caption: 'Feed personalizado, músicas do dispositivo e Wrapped',
+    alt: 'Tela inicial com o feed do Spotify e as músicas do dispositivo',
+  },
+  {
+    src: `${base}/screenshot-library.jpg`,
+    title: 'Biblioteca',
+    caption: 'Histórico, locais, curtidas e downloads num só lugar',
+    alt: 'Biblioteca com histórico, músicas locais, curtidas e downloads',
+  },
+  {
+    src: `${base}/screenshot-player.jpg`,
+    title: 'Player',
+    caption: 'Faixa local OPUS com capa embutida e fila persistente',
+    alt: 'Tela do player tocando uma faixa local OPUS com capa',
+  },
+  {
+    src: `${base}/screenshot-tag-editor.jpg`,
+    title: 'Editor de tags',
+    caption: 'Busca no Spotify e grava as tags direto no arquivo',
+    alt: 'Editor de tags buscando metadados no Spotify e gravando no arquivo',
+  },
+];
+
+const features = [
+  {
+    title: 'Conta Spotify real',
+    body: 'Feed personalizado (GQL home), playlists, álbuns, artistas, curtidas, biblioteca, histórico, letras sincronizadas, Canvas, Wrapped — tudo sincronizado com sua conta.',
+    icon: [
+      'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2h14a2 2 0 012 2z',
+      'M5 12a2 2 0 012-2h10a2 2 0 012 2v4a2 2 0 01-2 2H7a2 2 0 01-2-2v-4z',
+    ],
+  },
+  {
+    title: 'Música local — o diferencial',
+    body: 'Importa pastas/arquivos (SAF), editor de tags <strong>que grava de verdade</strong> no arquivo (ID3v2, Vorbis, MP4, OpusTags), fallback de capa via iTunes, compartilha arquivo renomeado <code>Artista - Título.ext</code>.',
+    icon: [
+      'M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z',
+      'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z',
+    ],
+  },
+  {
+    title: 'Player com fila persistente',
+    body: 'Mini player fixo, crossfade configurável, fila que sobrevive a reinícios do app — ao fechar e voltar, a fila inteira volta na posição exata onde parou.',
+    icon: ['M13 10V3L4 14h7v7l9-11h-7z'],
+  },
+  {
+    title: 'Streaming multi-fonte',
+    body: 'Spotify Web (Premium), YouTube fallback, <strong>Soulseek lossless FLAC</strong>, Deezer — o app tenta cada fonte até tocar, sem você configurar nada.',
+    icon: ['M2 12h3l2.5-7 4 14 3-9 2.5 2H22'],
+  },
+  {
+    title: 'Pré-carregamento inteligente',
+    body: 'Em lossless: baixa a faixa <strong>inteira</strong> das próximas N (o play fica instantâneo). Em outras qualidades: trecho das próximas 5 + 100% da atual. Configurável, funciona até com tela desligada.',
+    icon: [
+      'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.001 0 01-15.357-2m15.357 0H15',
+    ],
+  },
+  {
+    title: 'Diagnóstico &amp; Crash reports',
+    body: 'Log de pré-carregamento copiável em tempo real (<em>Configurações › Diagnóstico</em>), crash reports automáticos em <code>getExternalFilesDir/crash-reports</code> — você copia o log, eu corrijo o bug.',
+    icon: ['M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'],
+  },
+];
+
+const repo = 'https://github.com/boladaso/vinyuimusic';
 ---
 
-<Layout title="VinyUi Music" description="Spotify client + local music player for Android with tag editor, preload, offline support">
-  
-  <!-- Hero Section -->
-  <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-32 px-6">
-    <!-- Background glow -->
-    <div class="absolute inset-0 bg-gradient-to-br from-green-600/10 via-transparent to-transparent"></div>
-    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-green-500/20 rounded-full blur-3xl animate-pulse"></div>
-    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-green-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
-    
-    <div class="relative z-10 max-w-6xl mx-auto text-center">
-      <!-- Logo/Brand -->
-      <div class="mb-10">
-        <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-green-500 to-green-400 shadow-2xl shadow-green-500/30 mb-6">
-          <svg class="w-10 h-10 text-black" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v2zm0 4c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v4zm6 0c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v4z"/>
+<Layout
+  title="VinyUi Music"
+  description="Cliente Spotify + player de música local para Android, com editor de tags que grava metadados reais nos arquivos."
+>
+  <a
+    href="#conteudo"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-green-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-black"
+  >
+    Pular para o conteúdo
+  </a>
+
+  <!-- Header -->
+  <header class="site-header fixed inset-x-0 top-0 z-40 border-b border-transparent">
+    <div class="scroll-progress h-[2px] w-full bg-gradient-to-r from-green-500 via-green-400 to-green-300" data-progress></div>
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <a href="#top" class="flex items-center gap-2.5 font-semibold tracking-tight">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-green-500 to-green-400">
+          <svg class="h-4 w-4 text-black" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a7 7 0 110 14 7 7 0 010-14zm-1 2.5v5.2l4.2 2.4.9-1.5-3.6-2v-4.1H11z"></path>
           </svg>
+        </span>
+        <span>VinyUi Music</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm text-neutral-400 md:flex" aria-label="Navegação principal">
+        <a href="#features" class="nav-link transition-colors hover:text-white" data-section="features">Recursos</a>
+        <a href="#screens" class="nav-link transition-colors hover:text-white" data-section="screens">Telas</a>
+        <a href="#download" class="nav-link transition-colors hover:text-white" data-section="download">Download</a>
+        <a href={repo} target="_blank" rel="noreferrer" class="transition-colors hover:text-white">GitHub</a>
+        <a
+          href={`${repo}/releases/latest`}
+          class="rounded-lg bg-green-500 px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-green-400"
+          >Baixar</a
+        >
+      </nav>
+
+      <button
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-800 text-neutral-300 md:hidden"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menu"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="nav-panel border-t border-neutral-900 bg-black/95 md:hidden" data-menu-panel>
+      <nav class="flex flex-col gap-1 px-6 py-5 text-neutral-300" aria-label="Navegação principal (mobile)">
+        <a href="#features" class="rounded-lg px-2 py-2.5 hover:bg-neutral-900">Recursos</a>
+        <a href="#screens" class="rounded-lg px-2 py-2.5 hover:bg-neutral-900">Telas</a>
+        <a href="#download" class="rounded-lg px-2 py-2.5 hover:bg-neutral-900">Download</a>
+        <a href={repo} target="_blank" rel="noreferrer" class="rounded-lg px-2 py-2.5 hover:bg-neutral-900">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero -->
+    <section id="top" class="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pb-28 pt-24">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-green-600/10 via-transparent to-transparent"></div>
+      <div class="glow pointer-events-none absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-green-500/20 blur-3xl"></div>
+      <div
+        class="glow pointer-events-none absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-green-500/10 blur-3xl"
+        style="animation-delay: -4s;"
+      >
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-4xl text-center">
+        <div class="mb-8">
+          <div
+            class="animate-float mb-6 inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-green-500 to-green-400 shadow-2xl shadow-green-500/30"
+          >
+            <svg class="h-10 w-10 text-black" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a7 7 0 110 14 7 7 0 010-14zm-1 2.5v5.2l4.2 2.4.9-1.5-3.6-2v-4.1H11z"></path>
+            </svg>
+          </div>
+          <h1
+            class="mb-4 bg-gradient-to-r from-white via-green-400 to-green-300 bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-7xl"
+          >
+            VinyUi Music
+          </h1>
+          <p class="mx-auto max-w-2xl text-lg font-light leading-relaxed tracking-wide text-neutral-400 md:text-xl">
+            Cliente Spotify + player de música local para Android — com editor de tags que grava
+            <span class="font-medium text-green-400">metadados reais</span> nos seus arquivos.
+          </p>
         </div>
-        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight bg-gradient-to-r from-white via-green-400 to-green-300 bg-clip-text text-transparent mb-4">
-          VinyUi Music
-        </h1>
-        <p class="text-xl md:text-2xl text-neutral-400 max-w-2xl mx-auto mb-8 font-light tracking-wide">
-          Spotify client + local music player for Android — with tag editor that writes <span class="text-green-400 font-medium">real metadata</span> into your files
-        </p>
-      </div>
 
-      <!-- CTA Buttons -->
-      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-        <a href="https://github.com/boladaso/vinyuimusic/releases/latest" class="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-400 text-black font-semibold text-lg hover:from-green-400 hover:to-green-300 transition-all duration-300 shadow-xl shadow-green-500/30 hover:shadow-green-500/50">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M7 14l5-5 5 5"/></svg>
-          <span>Baixar APK v1.0</span>
-          <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
-        <a href="https://github.com/boladaso/vinyuimusic" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-neutral-700 text-neutral-100 font-semibold text-lg hover:bg-neutral-800 transition-all duration-300">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.36 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.535-1.524.117-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176z"/>
+        <div class="mb-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a
+            href={`${repo}/releases/latest`}
+            class="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-green-400 px-8 py-4 text-lg font-semibold text-black shadow-xl shadow-green-500/30 transition-all duration-300 hover:from-green-400 hover:to-green-300 hover:shadow-green-500/50"
+          >
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M7 14l5-5 5 5"></path>
+            </svg>
+            <span>Baixar APK v1.0</span>
+            <svg
+              class="h-5 w-5 transition-transform group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </a>
+          <a
+            href={repo}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-neutral-700 px-8 py-4 text-lg font-semibold text-neutral-100 transition-all duration-300 hover:bg-neutral-800"
+          >
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-1.92c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.69 5.42-5.26 5.7.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+              ></path>
+            </svg>
+            <span>Ver no GitHub</span>
+          </a>
+        </div>
+
+        <a
+          href="#screens"
+          class="inline-flex items-center gap-2 text-sm text-neutral-500 transition-colors hover:text-green-400"
+        >
+          Ver as telas
+          <svg class="h-4 w-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
           </svg>
-          <span>Ver no GitHub</span>
         </a>
       </div>
+    </section>
 
-      <!-- Screenshots Carousel -->
-      <div class="relative max-w-5xl mx-auto">
-        <div class="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-0">
-            <figure class="relative aspect-[4/3] overflow-hidden">
-              <img src={`${base}/screenshot-home.jpg`} alt="Home - Feed do Spotify, músicas do dispositivo e Wrapped" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
-              <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Home — Feed personalizado + músicas do dispositivo</figcaption>
-            </figure>
-            <figure class="relative aspect-[4/3] overflow-hidden">
-              <img src={`${base}/screenshot-library.jpg`} alt="Biblioteca — Histórico, locais, curtidas, downloads" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
-              <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Biblioteca — Histórico, locais, curtidas, downloads</figcaption>
-            </figure>
-            <figure class="relative aspect-[4/3] overflow-hidden">
-              <img src={`${base}/screenshot-player.jpg`} alt="Player — Faixa local OPUS com capa embutida" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
-              <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Player — Faixa local OPUS com capa embutida</figcaption>
-            </figure>
-            <figure class="relative aspect-[4/3] overflow-hidden">
-              <img src={`${base}/screenshot-tag-editor.jpg`} alt="Editor de tags — Busca no Spotify, escolhe resultado, grava no arquivo" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
-              <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Editor de tags — Busca no Spotify, grava tags reais</figcaption>
-            </figure>
+    <!-- Badges -->
+    <section class="px-6 py-12">
+      <div class="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
+        <span class="rounded-full border border-neutral-700 bg-neutral-800 px-4 py-2 text-sm font-medium text-neutral-300">Android 8.0+</span>
+        <span class="rounded-full border border-neutral-700 bg-neutral-800 px-4 py-2 text-sm font-medium text-neutral-300">Kotlin + Compose</span>
+        <span class="rounded-full border border-neutral-700 bg-neutral-800 px-4 py-2 text-sm font-medium text-neutral-300">Media3/ExoPlayer</span>
+        <span class="rounded-full border border-green-500/30 bg-green-500/20 px-4 py-2 text-sm font-medium text-green-400">Lossless FLAC</span>
+        <span class="rounded-full border border-neutral-700 bg-neutral-800 px-4 py-2 text-sm font-medium text-neutral-300">Open Source</span>
+      </div>
+    </section>
+
+    <!-- Telas / carrossel -->
+    <section id="screens" class="px-6 py-20">
+      <div class="mx-auto max-w-5xl">
+        <header class="reveal mb-12 text-center">
+          <h2
+            class="mb-4 bg-gradient-to-r from-white via-green-400 to-white bg-clip-text text-3xl font-bold tracking-tight text-transparent md:text-4xl"
+          >
+            Veja por dentro
+          </h2>
+          <p class="mx-auto max-w-xl text-neutral-400">
+            Arraste para o lado, use as setas ou clique na imagem para ampliar.
+          </p>
+        </header>
+
+        <div class="reveal" data-carousel>
+          <div class="relative mx-auto max-w-[320px] sm:max-w-[360px]">
+            <div class="overflow-hidden rounded-[2rem] border border-neutral-800 bg-neutral-900 shadow-2xl shadow-black/60">
+              <div class="carousel-track" data-track>
+                {
+                  shots.map((shot, i) => (
+                    <figure class="carousel-slide">
+                      <button
+                        type="button"
+                        class="block w-full cursor-zoom-in"
+                        data-open-shot={i}
+                        aria-label={`Ampliar captura: ${shot.title}`}
+                      >
+                        <img
+                          src={shot.src}
+                          alt={shot.alt}
+                          width="1504"
+                          height="2400"
+                          class="h-auto w-full"
+                          loading={i === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
+                        />
+                      </button>
+                    </figure>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                class="carousel-arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-green-500/40 hover:text-green-400"
+                data-prev
+                aria-label="Captura anterior"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+              </button>
+
+              <div class="flex flex-1 items-center justify-center gap-2" data-dots>
+                {
+                  shots.map((shot, i) => (
+                    <button
+                      type="button"
+                      class="carousel-dot"
+                      data-dot={i}
+                      aria-label={`Ir para ${shot.title}`}
+                      aria-current={i === 0 ? 'true' : 'false'}
+                    />
+                  ))
+                }
+              </div>
+
+              <button
+                type="button"
+                class="carousel-arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-green-500/40 hover:text-green-400"
+                data-next
+                aria-label="Próxima captura"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="mt-4 min-h-[1.5rem] text-center text-sm text-neutral-400" data-caption aria-live="polite">
+              {shots[0].title} — {shots[0].caption}
+            </p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Badges -->
-  <section class="px-6 py-12">
-    <div class="max-w-6xl mx-auto flex flex-wrap gap-3 justify-center">
-      <span class="px-4 py-2 rounded-full bg-neutral-800 border border-neutral-700 text-sm font-medium text-neutral-300">Android 8.0+</span>
-      <span class="px-4 py-2 rounded-full bg-neutral-800 border border-neutral-700 text-sm font-medium text-neutral-300">Kotlin + Compose</span>
-      <span class="px-4 py-2 rounded-full bg-neutral-800 border border-neutral-700 text-sm font-medium text-neutral-300">Media3/ExoPlayer</span>
-      <span class="px-4 py-2 rounded-full bg-green-500/20 border border-green-500/30 text-sm font-medium text-green-400">Lossless FLAC</span>
-      <span class="px-4 py-2 rounded-full bg-neutral-800 border border-neutral-700 text-sm font-medium text-neutral-300">Open Source</span>
-    </div>
-  </section>
+    <!-- Features -->
+    <section id="features" class="bg-neutral-950/50 px-6 py-24">
+      <div class="mx-auto max-w-6xl">
+        <header class="reveal mb-16 text-center">
+          <h2
+            class="mb-4 bg-gradient-to-r from-white via-green-400 to-white bg-clip-text text-4xl font-bold tracking-tight text-transparent md:text-5xl"
+          >
+            Feito para quem ama música
+          </h2>
+          <p class="mx-auto max-w-2xl text-xl text-neutral-400">
+            Não é só mais um player. É o player que você queria que existisse.
+          </p>
+        </header>
 
-  <!-- Features Grid -->
-  <section id="features" class="px-6 py-24 bg-neutral-950/50">
-    <div class="max-w-6xl mx-auto">
-      <header class="text-center mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 bg-gradient-to-r from-white via-green-400 to-white bg-clip-text text-transparent">
-          Feito para quem ama música
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {
+            features.map((feature, i) => (
+              <article
+                class="reveal group relative overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/50 p-8 transition-colors duration-300 hover:border-green-500/30"
+                style={`transition-delay: ${i * 60}ms`}
+              >
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div class="relative z-10">
+                  <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-green-500 to-green-400 shadow-lg shadow-green-500/20">
+                    <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      {feature.icon.map((d) => (
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={d} />
+                      ))}
+                    </svg>
+                  </div>
+                  <h3
+                    class="mb-2 text-xl font-bold text-white transition-colors group-hover:text-green-400"
+                    set:html={feature.title}
+                  />
+                  <p class="leading-relaxed text-neutral-400" set:html={feature.body} />
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="bg-gradient-to-b from-green-500/5 via-transparent to-transparent px-6 py-24">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2
+          class="reveal mb-6 bg-gradient-to-r from-white via-green-400 to-white bg-clip-text text-3xl font-bold tracking-tight text-transparent md:text-4xl"
+        >
+          Pronto para testar?
         </h2>
-        <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
-          Não é só mais um player. É o player que você queria que existisse.
+        <p class="reveal mx-auto mb-10 max-w-xl text-xl text-neutral-400">
+          Baixe o APK, faça login com seu Spotify (Premium pro web player), importe suas músicas locais e veja a mágica
+          acontecer.
         </p>
-      </header>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Feature 1 -->
-        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div class="relative z-10">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
-              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2h14a2 2 0 012 2z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12a2 2 0 012-2h10a2 2 0 012 2v4a2 2 0 01-2 2H7a2 2 0 01-2-2v-4z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Conta Spotify real</h3>
-            <p class="text-neutral-400 leading-relaxed">Feed personalizado (GQL home), playlists, álbuns, artistas, curtidas, biblioteca, histórico, letras sincronizadas, Canvas, Wrapped — tudo sincronizado com sua conta.</p>
-          </div>
-        </article>
-
-        <!-- Feature 2 -->
-        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div class="relative z-10">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
-              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Música local — o diferencial</h3>
-            <p class="text-neutral-400 leading-relaxed">Importa pastas/arquivos (SAF), editor de tags <strong>que grava de verdade</strong> no arquivo (ID3v2, Vorbis, MP4, OpusTags), fallback de capa via iTunes, compartilha arquivo renomeado <code>Artista - Título.ext</code>.</p>
-          </div>
-        </article>
-
-        <!-- Feature 3 -->
-        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div class="relative z-10">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
-              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Player com fila persistente</h3>
-            <p class="text-neutral-400 leading-relaxed">Mini player fixo, crossfade configurável, fila que sobrevive a reinícios do app — ao fechar e voltar, a fila inteira volta na posição exata onde parou.</p>
-          </div>
-        </article>
-
-        <!-- Feature 4 -->
-        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div class="relative z-10">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
-              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Streaming multi-fonte</h3>
-            <p class="text-neutral-400 leading-relaxed">Spotify Web (Premium), YouTube fallback, <strong>Soulseek lossless FLAC</strong>, Deezer — o app tenta cada fonte até tocar, sem você configurar nada.</p>
-          </div>
-        </article>
-
-        <!-- Feature 5 -->
-        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div class="relative z-10">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
-              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.001 0 01-15.357-2m15.357 0H15"/></svg>
-            </div>
-            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Pré-carregamento inteligente</h3>
-            <p class="text-neutral-400 leading-relaxed">Em lossless: baixa a faixa <strong>inteira</strong> das próximas N (o play fica instantâneo). Em outras qualidades: trecho das próximas 5 + 100% da atual. Configurável, funciona até com tela desligada.</p>
-          </div>
-        </article>
-
-        <!-- Feature 6 -->
-        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div class="relative z-10">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
-              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Diagnóstico &amp; Crash reports</h3>
-            <p class="text-neutral-400 leading-relaxed">Log de pré-carregamento copiável em tempo real (<em>Configurações › Diagnóstico</em>), crash reports automáticos em <code>getExternalFilesDir/crash-reports</code> — você copia o log, eu corrijo o bug.</p>
-          </div>
-        </article>
+        <div class="reveal flex flex-col justify-center gap-4 sm:flex-row">
+          <a
+            href={`${repo}/releases/latest`}
+            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-green-400 px-8 py-4 text-lg font-semibold text-black shadow-xl shadow-green-500/30 transition-all duration-300 hover:from-green-400 hover:to-green-300 hover:shadow-green-500/50"
+          >
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M7 14l5-5 5 5"></path>
+            </svg>
+            <span>Baixar VinyUi Music v1.0</span>
+          </a>
+          <a
+            href={repo}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-neutral-700 px-8 py-4 text-lg font-semibold text-neutral-100 transition-all duration-300 hover:bg-neutral-800"
+          >
+            Ver no GitHub
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Download Section -->
-  <section class="px-6 py-24 bg-gradient-to-b from-green-500/5 via-transparent to-transparent">
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 bg-gradient-to-r from-white via-green-400 to-white bg-clip-text text-transparent">
-        Pronto para testar?
-      </h2>
-      <p class="text-xl text-neutral-400 mb-10 max-w-xl mx-auto">
-        Baixe o APK, faça login com seu Spotify (Premium pro web player), importe suas músicas locais e veja a mágica acontecer.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="https://github.com/boladaso/vinyuimusic/releases/latest" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-400 text-black font-semibold text-lg hover:from-green-400 hover:to-green-300 transition-all duration-300 shadow-xl shadow-green-500/30 hover:shadow-green-500/50">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M7 14l5-5 5 5"/></svg>
-          <span>Baixar VinyUi Music v1.0</span>
-        </a>
-        <a href="https://github.com/boladaso/vinyuimusic" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-neutral-700 text-neutral-100 font-semibold text-lg hover:bg-neutral-800 transition-all duration-300">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.36 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.535-1.524.117-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176z"/>
-          </svg>
-          <span>Ver no GitHub</span>
-        </a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="px-6 py-16 border-t border-neutral-800 bg-neutral-950/50">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid md:grid-cols-4 gap-8 mb-12">
+  <footer class="border-t border-neutral-800 bg-neutral-950/50 px-6 py-16">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-12 grid gap-8 md:grid-cols-4">
         <div class="md:col-span-2">
-          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 mb-4">
-            <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v2zm0 4c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v4zm6 0c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v4z"/></svg>
+          <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-green-500 to-green-400">
+            <svg class="h-6 w-6 text-black" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a7 7 0 110 14 7 7 0 010-14zm-1 2.5v5.2l4.2 2.4.9-1.5-3.6-2v-4.1H11z"></path>
+            </svg>
           </div>
-          <h3 class="text-xl font-bold mb-2">VinyUi Music</h3>
-          <p class="text-neutral-400 leading-relaxed max-w-xs">
+          <h3 class="mb-2 text-xl font-bold">VinyUi Music</h3>
+          <p class="max-w-xs leading-relaxed text-neutral-400">
             Um cliente Spotify que também toca suas músicas locais — com editor de tags que grava de verdade no arquivo.
           </p>
         </div>
         <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
+          <h4 class="mb-4 font-semibold text-white">Links</h4>
           <ul class="space-y-2 text-neutral-400">
-            <li><a href="https://github.com/boladaso/vinyuimusic" class="hover:text-green-400 transition-colors">GitHub</a></li>
-            <li><a href="https://github.com/boladaso/vinyuimusic/releases" class="hover:text-green-400 transition-colors">Releases</a></li>
-            <li><a href="https://github.com/boladaso/vinyuimusic/issues" class="hover:text-green-400 transition-colors">Issues</a></li>
+            <li><a href={repo} target="_blank" rel="noreferrer" class="transition-colors hover:text-green-400">GitHub</a></li>
+            <li>
+              <a href={`${repo}/releases`} target="_blank" rel="noreferrer" class="transition-colors hover:text-green-400"
+                >Releases</a
+              >
+            </li>
+            <li>
+              <a href={`${repo}/issues`} target="_blank" rel="noreferrer" class="transition-colors hover:text-green-400"
+                >Issues</a
+              >
+            </li>
           </ul>
         </div>
         <div>
-          <h4 class="font-semibold text-white mb-4">Features</h4>
+          <h4 class="mb-4 font-semibold text-white">Recursos</h4>
           <ul class="space-y-2 text-neutral-400">
-            <li><a href="#features" class="hover:text-green-400 transition-colors">Spotify + Local</a></li>
-            <li><a href="#features" class="hover:text-green-400 transition-colors">Editor de Tags</a></li>
-            <li><a href="#features" class="hover:text-green-400 transition-colors">Preload Inteligente</a></li>
-            <li><a href="#features" class="hover:text-green-400 transition-colors">Lossless FLAC</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Legal</h4>
-          <ul class="space-y-2 text-neutral-400 text-sm">
-            <li>Projeto educacional</li>
-            <li>Spotify® é marca registrada</li>
-            <li>Código aberto (MIT)</li>
+            <li><a href="#screens" class="transition-colors hover:text-green-400">Telas</a></li>
+            <li><a href="#features" class="transition-colors hover:text-green-400">Editor de tags</a></li>
+            <li><a href="#features" class="transition-colors hover:text-green-400">Pré-carregamento</a></li>
+            <li><a href="#download" class="transition-colors hover:text-green-400">Download</a></li>
           </ul>
         </div>
       </div>
-      <div class="pt-8 border-t border-neutral-800 text-center text-neutral-500 text-sm">
-        <p>Feito com <span class="text-red-500">♥</span> por <a href="https://github.com/boladaso" class="hover:text-green-400">boladaso</a> · Não afiliado ao Spotify AB</p>
+      <div class="border-t border-neutral-800 pt-8 text-center text-sm text-neutral-500">
+        <p>
+          Feito por
+          <a href="https://github.com/boladaso" target="_blank" rel="noreferrer" class="transition-colors hover:text-green-400"
+            >boladaso</a
+          >
+          · Não afiliado ao Spotify AB
+        </p>
       </div>
     </div>
   </footer>
-</Layout>
 
-<style>
-  @keyframes pulse {
-    0%, 100% { opacity: 0.5; transform: scale(1); }
-    50% { opacity: 0.8; transform: scale(1.05); }
-  }
-  
-  .animate-pulse {
-    animation: pulse 3s ease-in-out infinite;
-  }
-</style>
+  <!-- Voltar ao topo -->
+  <button
+    type="button"
+    class="to-top fixed bottom-6 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900/90 text-neutral-300 backdrop-blur transition-colors hover:border-green-500/40 hover:text-green-400"
+    data-to-top
+    aria-label="Voltar ao topo"
+  >
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+  </button>
+
+  <!-- Lightbox -->
+  <div
+    class="lightbox fixed inset-0 z-50 items-center justify-center bg-black/92 p-4"
+    data-lightbox
+    role="dialog"
+    aria-modal="true"
+    aria-label="Captura de tela ampliada"
+  >
+    <button
+      type="button"
+      class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900 text-neutral-300 hover:text-white"
+      data-lightbox-close
+      aria-label="Fechar"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="absolute left-2 flex h-11 w-11 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900/90 text-neutral-300 hover:text-white sm:left-6"
+      data-lightbox-prev
+      aria-label="Captura anterior"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+    </button>
+    <figure class="flex max-h-full flex-col items-center gap-3">
+      <img
+        class="max-h-[85vh] w-auto rounded-2xl border border-neutral-800 shadow-2xl"
+        data-lightbox-img
+        src={shots[0].src}
+        alt=""
+      />
+      <figcaption class="text-center text-sm text-neutral-400" data-lightbox-caption></figcaption>
+    </figure>
+    <button
+      type="button"
+      class="absolute right-2 flex h-11 w-11 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900/90 text-neutral-300 hover:text-white sm:right-6"
+      data-lightbox-next
+      aria-label="Próxima captura"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Header, progresso e voltar ao topo ---------- */
+    const header = document.querySelector('.site-header') as HTMLElement | null;
+    const progress = document.querySelector('[data-progress]') as HTMLElement | null;
+    const toTop = document.querySelector('[data-to-top]') as HTMLElement | null;
+    let ticking = false;
+
+    const onScroll = () => {
+      const scrolled = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = height > 0 ? Math.min(scrolled / height, 1) : 0;
+
+      if (progress) progress.style.transform = `scaleX(${ratio})`;
+      if (header) header.classList.toggle('is-scrolled', scrolled > 8);
+      if (toTop) toTop.classList.toggle('is-visible', scrolled > 700);
+      ticking = false;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      },
+      { passive: true },
+    );
+    onScroll();
+
+    toTop?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+
+    /* ---------- Menu mobile ---------- */
+    const menuToggle = document.querySelector('[data-menu-toggle]') as HTMLElement | null;
+    const menuPanel = document.querySelector('[data-menu-panel]') as HTMLElement | null;
+
+    const setMenu = (open: boolean) => {
+      menuPanel?.classList.toggle('is-open', open);
+      menuToggle?.setAttribute('aria-expanded', String(open));
+      menuToggle?.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    };
+
+    menuToggle?.addEventListener('click', () => setMenu(!menuPanel?.classList.contains('is-open')));
+    menuPanel?.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setMenu(false);
+    });
+
+    /* ---------- Links ativos no menu ---------- */
+    const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-link')];
+    const sections = navLinks
+      .map((link) => document.getElementById(link.dataset.section || ''))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    if (sections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) =>
+              link.classList.toggle('is-active', link.dataset.section === entry.target.id),
+            );
+          });
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    /* ---------- Revelação no scroll ---------- */
+    const revealItems = [...document.querySelectorAll<HTMLElement>('.reveal')];
+
+    if (reducedMotion) {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      revealItems.forEach((item) => revealObserver.observe(item));
+    }
+
+    /* ---------- Carrossel ---------- */
+    const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+    const track = carousel?.querySelector<HTMLElement>('[data-track]');
+    const slides = track ? [...track.children] : [];
+    const dots = carousel ? [...carousel.querySelectorAll<HTMLButtonElement>('[data-dot]')] : [];
+    const caption = carousel?.querySelector<HTMLElement>('[data-caption]');
+    const captions = [
+      'Home — Feed personalizado, músicas do dispositivo e Wrapped',
+      'Biblioteca — Histórico, locais, curtidas e downloads',
+      'Player — Faixa local OPUS com capa embutida',
+      'Editor de tags — Busca no Spotify e grava as tags no arquivo',
+    ];
+
+    let index = 0;
+    let autoplay: number | undefined;
+
+    const goTo = (next: number) => {
+      if (!track || !slides.length) return;
+      index = (next + slides.length) % slides.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+      if (caption) caption.textContent = captions[index] ?? '';
+    };
+
+    const startAutoplay = () => {
+      if (reducedMotion || !slides.length) return;
+      stopAutoplay();
+      autoplay = window.setInterval(() => goTo(index + 1), 6000);
+    };
+
+    const stopAutoplay = () => {
+      if (autoplay) window.clearInterval(autoplay);
+      autoplay = undefined;
+    };
+
+    carousel?.querySelector('[data-prev]')?.addEventListener('click', () => {
+      goTo(index - 1);
+      startAutoplay();
+    });
+    carousel?.querySelector('[data-next]')?.addEventListener('click', () => {
+      goTo(index + 1);
+      startAutoplay();
+    });
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        goTo(i);
+        startAutoplay();
+      }),
+    );
+
+    carousel?.addEventListener('mouseenter', stopAutoplay);
+    carousel?.addEventListener('mouseleave', startAutoplay);
+    carousel?.addEventListener('focusin', stopAutoplay);
+    carousel?.addEventListener('focusout', startAutoplay);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stopAutoplay() : startAutoplay()));
+
+    // arrastar / swipe
+    let startX = 0;
+    let dragging = false;
+    carousel?.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      startX = event.clientX;
+      stopAutoplay();
+    });
+    carousel?.addEventListener('pointerup', (event) => {
+      if (!dragging) return;
+      dragging = false;
+      const delta = event.clientX - startX;
+      if (Math.abs(delta) > 40) goTo(index + (delta < 0 ? 1 : -1));
+      startAutoplay();
+    });
+    carousel?.addEventListener('pointercancel', () => {
+      dragging = false;
+      startAutoplay();
+    });
+
+    // teclado quando o carrossel tem foco
+    carousel?.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(index - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(index + 1);
+      }
+    });
+
+    goTo(0);
+    startAutoplay();
+
+    /* ---------- Lightbox ---------- */
+    const lightbox = document.querySelector<HTMLElement>('[data-lightbox]');
+    const lightboxImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const lightboxCaption = lightbox?.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const images = [...document.querySelectorAll<HTMLImageElement>('.carousel-slide img')];
+    let lightboxIndex = 0;
+    let lastFocused: HTMLElement | null = null;
+
+    const renderLightbox = () => {
+      const image = images[lightboxIndex];
+      if (!image || !lightboxImg) return;
+      lightboxImg.src = image.src;
+      lightboxImg.alt = image.alt;
+      if (lightboxCaption) lightboxCaption.textContent = captions[lightboxIndex] ?? '';
+    };
+
+    const openLightbox = (i: number) => {
+      if (!lightbox) return;
+      lightboxIndex = (i + images.length) % images.length;
+      lastFocused = document.activeElement as HTMLElement;
+      renderLightbox();
+      lightbox.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      stopAutoplay();
+      lightbox.querySelector<HTMLElement>('[data-lightbox-close]')?.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox?.classList.remove('is-open');
+      document.body.style.overflow = '';
+      lastFocused?.focus();
+      startAutoplay();
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-open-shot]').forEach((trigger) =>
+      trigger.addEventListener('click', () => openLightbox(Number(trigger.dataset.openShot))),
+    );
+
+    lightbox?.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    lightbox?.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => {
+      lightboxIndex = (lightboxIndex - 1 + images.length) % images.length;
+      renderLightbox();
+    });
+    lightbox?.querySelector('[data-lightbox-next]')?.addEventListener('click', () => {
+      lightboxIndex = (lightboxIndex + 1) % images.length;
+      renderLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!lightbox?.classList.contains('is-open')) return;
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') {
+        lightboxIndex = (lightboxIndex - 1 + images.length) % images.length;
+        renderLightbox();
+      }
+      if (event.key === 'ArrowRight') {
+        lightboxIndex = (lightboxIndex + 1) % images.length;
+        renderLightbox();
+      }
+    });
+  </script>
+</Layout>

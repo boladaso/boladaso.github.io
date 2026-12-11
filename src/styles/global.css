@@ -12,6 +12,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -19,6 +20,7 @@ body {
   background: #030303;
   color: #fafafa;
   margin: 0;
+  overflow-x: hidden;
 }
 
 code,
@@ -49,6 +51,125 @@ pre {
   background: #1adb5b;
 }
 
+/* ---------- Header / navegação ---------- */
+
+.site-header {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(3, 3, 3, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom-color: rgba(38, 38, 38, 0.9);
+}
+
+.nav-panel {
+  display: none;
+}
+
+.nav-panel.is-open {
+  display: block;
+}
+
+.nav-link.is-active {
+  color: #1ed760;
+}
+
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* ---------- Carrossel ---------- */
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3f3f46;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.carousel-dot[aria-current='true'] {
+  width: 26px;
+  background: #1ed760;
+}
+
+.carousel-arrow {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.carousel-arrow:hover {
+  transform: scale(1.08);
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.lightbox.is-open {
+  display: flex;
+  opacity: 1;
+}
+
+/* ---------- Revelação no scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Voltar ao topo ---------- */
+
+.to-top {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* ---------- Animações ---------- */
+
 @keyframes float {
   0%,
   100% {
@@ -63,17 +184,46 @@ pre {
   animation: float 6s ease-in-out infinite;
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
   }
 }
 
-.animate-fade-up {
-  animation: fade-up 0.7s ease-out both;
+.glow {
+  animation: glow 9s ease-in-out infinite;
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .carousel-track {
+    transition: none;
+  }
+
+  .animate-float,
+  .glow {
+    animation: none;
+  }
 }
