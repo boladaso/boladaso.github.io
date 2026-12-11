@@ -1,0 +1,247 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="VinyUi Music" description="Spotify client + local music player for Android with tag editor, preload, offline support">
+  
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-32 px-6">
+    <!-- Background glow -->
+    <div class="absolute inset-0 bg-gradient-to-br from-green-600/10 via-transparent to-transparent"></div>
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-green-500/20 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-green-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+    
+    <div class="relative z-10 max-w-6xl mx-auto text-center">
+      <!-- Logo/Brand -->
+      <div class="mb-10">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-green-500 to-green-400 shadow-2xl shadow-green-500/30 mb-6">
+          <svg class="w-10 h-10 text-black" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v2zm0 4c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v4zm6 0c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v4z"/>
+          </svg>
+        </div>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight bg-gradient-to-r from-white via-green-400 to-green-300 bg-clip-text text-transparent mb-4">
+          VinyUi Music
+        </h1>
+        <p class="text-xl md:text-2xl text-neutral-400 max-w-2xl mx-auto mb-8 font-light tracking-wide">
+          Spotify client + local music player for Android — with tag editor that writes <span class="text-green-400 font-medium">real metadata</span> into your files
+        </p>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+        <a href="https://github.com/boladaso/vinyuimusic/releases/latest" class="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-400 text-black font-semibold text-lg hover:from-green-400 hover:to-green-300 transition-all duration-300 shadow-xl shadow-green-500/30 hover:shadow-green-500/50">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M7 14l5-5 5 5"/></svg>
+          <span>Baixar APK v1.0</span>
+          <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <a href="https://github.com/boladaso/vinyuimusic" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-neutral-700 text-neutral-100 font-semibold text-lg hover:bg-neutral-800 transition-all duration-300">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.36 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.535-1.524.117-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176z"/>
+          </svg>
+          <span>Ver no GitHub</span>
+        </a>
+      </div>
+
+      <!-- Screenshots Carousel -->
+      <div class="relative max-w-5xl mx-auto">
+        <div class="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-0">
+            <figure class="relative aspect-[4/3] overflow-hidden">
+              <img src="/screenshot-home.jpg" alt="Home - Feed do Spotify, músicas do dispositivo e Wrapped" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Home — Feed personalizado + músicas do dispositivo</figcaption>
+            </figure>
+            <figure class="relative aspect-[4/3] overflow-hidden">
+              <img src="/screenshot-library.jpg" alt="Biblioteca — Histórico, locais, curtidas, downloads" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Biblioteca — Histórico, locais, curtidas, downloads</figcaption>
+            </figure>
+            <figure class="relative aspect-[4/3] overflow-hidden">
+              <img src="/screenshot-player.jpg" alt="Player — Faixa local OPUS com capa embutida" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Player — Faixa local OPUS com capa embutida</figcaption>
+            </figure>
+            <figure class="relative aspect-[4/3] overflow-hidden">
+              <img src="/screenshot-tag-editor.jpg" alt="Editor de tags — Busca no Spotify, escolhe resultado, grava no arquivo" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Editor de tags — Busca no Spotify, grava tags reais</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Badges -->
+  <section class="px-6 py-12">
+    <div class="max-w-6xl mx-auto flex flex-wrap gap-3 justify-center">
+      <span class="px-4 py-2 rounded-full bg-neutral-800 border border-neutral-700 text-sm font-medium text-neutral-300">Android 8.0+</span>
+      <span class="px-4 py-2 rounded-full bg-neutral-800 border border-neutral-700 text-sm font-medium text-neutral-300">Kotlin + Compose</span>
+      <span class="px-4 py-2 rounded-full bg-neutral-800 border border-neutral-700 text-sm font-medium text-neutral-300">Media3/ExoPlayer</span>
+      <span class="px-4 py-2 rounded-full bg-green-500/20 border border-green-500/30 text-sm font-medium text-green-400">Lossless FLAC</span>
+      <span class="px-4 py-2 rounded-full bg-neutral-800 border border-neutral-700 text-sm font-medium text-neutral-300">Open Source</span>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="px-6 py-24 bg-neutral-950/50">
+    <div class="max-w-6xl mx-auto">
+      <header class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 bg-gradient-to-r from-white via-green-400 to-white bg-clip-text text-transparent">
+          Feito para quem ama música
+        </h2>
+        <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
+          Não é só mais um player. É o player que você queria que existisse.
+        </p>
+      </header>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
+              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2h14a2 2 0 012 2z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12a2 2 0 012-2h10a2 2 0 012 2v4a2 2 0 01-2 2H7a2 2 0 01-2-2v-4z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Conta Spotify real</h3>
+            <p class="text-neutral-400 leading-relaxed">Feed personalizado (GQL home), playlists, álbuns, artistas, curtidas, biblioteca, histórico, letras sincronizadas, Canvas, Wrapped — tudo sincronizado com sua conta.</p>
+          </div>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
+              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Música local — o diferencial</h3>
+            <p class="text-neutral-400 leading-relaxed">Importa pastas/arquivos (SAF), editor de tags <strong>que grava de verdade</strong> no arquivo (ID3v2, Vorbis, MP4, OpusTags), fallback de capa via iTunes, compartilha arquivo renomeado <code>Artista - Título.ext</code>.</p>
+          </div>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
+              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Player com fila persistente</h3>
+            <p class="text-neutral-400 leading-relaxed">Mini player fixo, crossfade configurável, fila que sobrevive a reinícios do app — ao fechar e voltar, a fila inteira volta na posição exata onde parou.</p>
+          </div>
+        </article>
+
+        <!-- Feature 4 -->
+        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
+              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Streaming multi-fonte</h3>
+            <p class="text-neutral-400 leading-relaxed">Spotify Web (Premium), YouTube fallback, <strong>Soulseek lossless FLAC</strong>, Deezer — o app tenta cada fonte até tocar, sem você configurar nada.</p>
+          </div>
+        </article>
+
+        <!-- Feature 5 -->
+        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
+              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.001 0 01-15.357-2m15.357 0H15"/></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Pré-carregamento inteligente</h3>
+            <p class="text-neutral-400 leading-relaxed">Em lossless: baixa a faixa <strong>inteira</strong> das próximas N (o play fica instantâneo). Em outras qualidades: trecho das próximas 5 + 100% da atual. Configurável, funciona até com tela desligada.</p>
+          </div>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="group relative p-8 bg-neutral-900/50 border border-neutral-800 rounded-2xl hover:border-green-500/30 transition-all duration-300 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
+              <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors">Diagnóstico &amp; Crash reports</h3>
+            <p class="text-neutral-400 leading-relaxed">Log de pré-carregamento copiável em tempo real (<em>Configurações › Diagnóstico</em>), crash reports automáticos em <code>getExternalFilesDir/crash-reports</code> — você copia o log, eu corrijo o bug.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section class="px-6 py-24 bg-gradient-to-b from-green-500/5 via-transparent to-transparent">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 bg-gradient-to-r from-white via-green-400 to-white bg-clip-text text-transparent">
+        Pronto para testar?
+      </h2>
+      <p class="text-xl text-neutral-400 mb-10 max-w-xl mx-auto">
+        Baixe o APK, faça login com seu Spotify (Premium pro web player), importe suas músicas locais e veja a mágica acontecer.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://github.com/boladaso/vinyuimusic/releases/latest" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-400 text-black font-semibold text-lg hover:from-green-400 hover:to-green-300 transition-all duration-300 shadow-xl shadow-green-500/30 hover:shadow-green-500/50">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M7 14l5-5 5 5"/></svg>
+          <span>Baixar VinyUi Music v1.0</span>
+        </a>
+        <a href="https://github.com/boladaso/vinyuimusic" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-neutral-700 text-neutral-100 font-semibold text-lg hover:bg-neutral-800 transition-all duration-300">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.36 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.535-1.524.117-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176 0 0 1.008-.322 3.381 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.651-1.04 4.57-1.293 4.897-1.457.381-.556 1.03-1.64.116-3.176z"/>
+          </svg>
+          <span>Ver no GitHub</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="px-6 py-16 border-t border-neutral-800 bg-neutral-950/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <div class="md:col-span-2">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-400 mb-4">
+            <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v2zm0 4c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v4zm6 0c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v4z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">VinyUi Music</h3>
+          <p class="text-neutral-400 leading-relaxed max-w-xs">
+            Um cliente Spotify que também toca suas músicas locais — com editor de tags que grava de verdade no arquivo.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Links</h4>
+          <ul class="space-y-2 text-neutral-400">
+            <li><a href="https://github.com/boladaso/vinyuimusic" class="hover:text-green-400 transition-colors">GitHub</a></li>
+            <li><a href="https://github.com/boladaso/vinyuimusic/releases" class="hover:text-green-400 transition-colors">Releases</a></li>
+            <li><a href="https://github.com/boladaso/vinyuimusic/issues" class="hover:text-green-400 transition-colors">Issues</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Features</h4>
+          <ul class="space-y-2 text-neutral-400">
+            <li><a href="#features" class="hover:text-green-400 transition-colors">Spotify + Local</a></li>
+            <li><a href="#features" class="hover:text-green-400 transition-colors">Editor de Tags</a></li>
+            <li><a href="#features" class="hover:text-green-400 transition-colors">Preload Inteligente</a></li>
+            <li><a href="#features" class="hover:text-green-400 transition-colors">Lossless FLAC</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Legal</h4>
+          <ul class="space-y-2 text-neutral-400 text-sm">
+            <li>Projeto educacional</li>
+            <li>Spotify® é marca registrada</li>
+            <li>Código aberto (MIT)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-neutral-800 text-center text-neutral-500 text-sm">
+        <p>Feito com <span class="text-red-500">♥</span> por <a href="https://github.com/boladaso" class="hover:text-green-400">boladaso</a> · Não afiliado ao Spotify AB</p>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+  
+  .animate-pulse {
+    animation: pulse 3s ease-in-out infinite;
+  }
+</style>
