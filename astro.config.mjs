@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://boladaso.github.io',
-  base: '/vinyui-site',
+  base: '/vinyuimusic',
   vite: {
     plugins: [tailwindcss()],
   },
