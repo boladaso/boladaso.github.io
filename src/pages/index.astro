@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Layout title="VinyUi Music" description="Spotify client + local music player for Android with tag editor, preload, offline support">
@@ -46,19 +48,19 @@ import Layout from '../layouts/Layout.astro';
         <div class="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-0">
             <figure class="relative aspect-[4/3] overflow-hidden">
-              <img src="/screenshot-home.jpg" alt="Home - Feed do Spotify, músicas do dispositivo e Wrapped" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <img src={`${base}/screenshot-home.jpg`} alt="Home - Feed do Spotify, músicas do dispositivo e Wrapped" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
               <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Home — Feed personalizado + músicas do dispositivo</figcaption>
             </figure>
             <figure class="relative aspect-[4/3] overflow-hidden">
-              <img src="/screenshot-library.jpg" alt="Biblioteca — Histórico, locais, curtidas, downloads" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <img src={`${base}/screenshot-library.jpg`} alt="Biblioteca — Histórico, locais, curtidas, downloads" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
               <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Biblioteca — Histórico, locais, curtidas, downloads</figcaption>
             </figure>
             <figure class="relative aspect-[4/3] overflow-hidden">
-              <img src="/screenshot-player.jpg" alt="Player — Faixa local OPUS com capa embutida" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <img src={`${base}/screenshot-player.jpg`} alt="Player — Faixa local OPUS com capa embutida" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
               <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Player — Faixa local OPUS com capa embutida</figcaption>
             </figure>
             <figure class="relative aspect-[4/3] overflow-hidden">
-              <img src="/screenshot-tag-editor.jpg" alt="Editor de tags — Busca no Spotify, escolhe resultado, grava no arquivo" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <img src={`${base}/screenshot-tag-editor.jpg`} alt="Editor de tags — Busca no Spotify, escolhe resultado, grava no arquivo" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
               <figcaption class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white text-sm font-medium">Editor de tags — Busca no Spotify, grava tags reais</figcaption>
             </figure>
           </div>
@@ -79,7 +81,7 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Features Grid -->
-  <section class="px-6 py-24 bg-neutral-950/50">
+  <section id="features" class="px-6 py-24 bg-neutral-950/50">
     <div class="max-w-6xl mx-auto">
       <header class="text-center mb-16">
         <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 bg-gradient-to-r from-white via-green-400 to-white bg-clip-text text-transparent">
