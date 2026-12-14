@@ -71,7 +71,9 @@ const features = [
   },
 ];
 
-const repo = 'https://github.com/boladaso/vinyuimusic';
+const repo = 'https://github.com/boladaso/boladaso.github.io';
+// APK servido pelo próprio site (o repositório do app é privado).
+const apkUrl = `${base}/VinyUi-Music-1.0.1.apk`;
 ---
 
 <Layout
@@ -104,7 +106,7 @@ const repo = 'https://github.com/boladaso/vinyuimusic';
         <a href="#download" class="nav-link transition-colors hover:text-white" data-section="download">Download</a>
         <a href={repo} target="_blank" rel="noreferrer" class="transition-colors hover:text-white">GitHub</a>
         <a
-          href={`${repo}/releases`}
+          href={apkUrl}
           class="rounded-lg bg-green-500 px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-green-400"
           >Baixar</a
         >
@@ -167,7 +169,7 @@ const repo = 'https://github.com/boladaso/vinyuimusic';
 
         <div class="mb-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
-            href={`${repo}/releases`}
+            href={apkUrl}
             class="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-green-400 px-8 py-4 text-lg font-semibold text-black shadow-xl shadow-green-500/30 transition-all duration-300 hover:from-green-400 hover:to-green-300 hover:shadow-green-500/50"
           >
             <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -368,7 +370,7 @@ const repo = 'https://github.com/boladaso/vinyuimusic';
         </p>
         <div class="reveal flex flex-col justify-center gap-4 sm:flex-row">
           <a
-            href={`${repo}/releases`}
+            href={apkUrl}
             class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-green-400 px-8 py-4 text-lg font-semibold text-black shadow-xl shadow-green-500/30 transition-all duration-300 hover:from-green-400 hover:to-green-300 hover:shadow-green-500/50"
           >
             <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -409,7 +411,7 @@ const repo = 'https://github.com/boladaso/vinyuimusic';
           <ul class="space-y-2 text-neutral-400">
             <li><a href={repo} target="_blank" rel="noreferrer" class="transition-colors hover:text-green-400">GitHub</a></li>
             <li>
-              <a href={`${repo}/releases`} target="_blank" rel="noreferrer" class="transition-colors hover:text-green-400"
+              <a href={apkUrl} target="_blank" rel="noreferrer" class="transition-colors hover:text-green-400"
                 >Releases</a
               >
             </li>
