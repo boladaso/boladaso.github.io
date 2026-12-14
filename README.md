@@ -89,34 +89,6 @@
 
 ---
 
-## 🏗 Arquitetura
-
-Módulo único de app + bibliotecas (`:spotify` JVM, `:innertube` Android):
-
-```
-app/src/main/java/com/azeitao/vinyuimusic/
-├── data/
-│   ├── api/          # Spotify (GQL/REST), letras, token, cache de perfil
-│   ├── deezer/       # cliente Deezer
-│   ├── entity/       # modelos (SongsModel, HomeFeedModel, …)
-│   ├── local/        # TagIO (gravador de tags), ItunesArt, LocalImport
-│   └── preferences/  # SharedPreferences: biblioteca local, downloads,
-│                     # fila/posição, cache da Home, configurações
-├── di/               # SongPlayer (engine), Downloads, CurrentSongState,
-│                     # PreloadDiag (diagnóstico)
-├── ui/
-│   ├── screens/      # telas Compose (Home, Player, LocalFiles, …)
-│   ├── components/   # mini player, fileiras, fallback de capa
-│   ├── navigation/   # NavHost + rotas
-│   └── viewmodel/    # ViewModels (Hilt)
-└── spotify/          # modelos + cliente Spotify (kotlinx.serialization)
-```
-
-Antes de mexer, três pontos que ajudam:
-- `SongPlayer` centraliza a resolução de URL por fonte e o cache de mídia (ExoPlayer `CacheDataSource`)
-- `CurrentSongState` é a fila/estado da faixa atual — e onde a fila é persistida para o restore
-- `TagIO` é o gravador de tags; nunca lança exceção para a UI (sempre devolve `Result`)
-
 ## 🔧 Como compilar
 
 ```bash
