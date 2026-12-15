@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "apkUrl": "https://boladaso.github.io/vinyuimusic/VinyUi-Music-1.0.1.apk",
-  "sha256": "9932e02959b948f6556cdcc1f7524b5cec9d915336ec846c3e530a97e64d1c6a",
-  "notes": "Player estável: pré-carga, fila, pause da notificação; capas locais; R8.",
-  "publishedAt": "2026-12-14"
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "apkUrl": "https://boladaso.github.io/vinyuimusic/VinyUi-Music-1.0.2.apk",
+  "sha256": "58628168e56c4afc2a492ea8d2602445cdfc461fdcc5ab60f76df1dd1a88d56e",
+  "notes": "Corrige crash ao acessar o player fora da main thread; estável no celular e no tablet.",
+  "publishedAt": "2026-12-15"
 }
